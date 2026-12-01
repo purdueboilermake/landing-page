@@ -57,6 +57,20 @@ export default function Header({}: HeaderProps) {
   };
 
   return (
+    <>
+    <a
+      id="mlh-trust-badge"
+      style={{ display: 'block', maxWidth: '100px', minWidth: '60px', position: 'fixed', right: '50px', top: 0, width: '10%', zIndex: 10000 }}
+      href="https://www.mlh.com/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=white"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg"
+        alt="Major League Hacking 2027 Hackathon Season"
+        style={{ width: '100%' }}
+      />
+    </a>
     <header
       className={`w-full fixed top-0 z-50 transition-all duration-[200ms] ${isMenuOpen ? 'bg-black/95 md:bg-transparent' : ''}`}
       style={!isMenuOpen ? { background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, transparent 100%)' } : undefined}
@@ -70,7 +84,7 @@ export default function Header({}: HeaderProps) {
 
         <div className="flex w-full justify-end items-center text-white">
           {/* Desktop navigation — hidden Schedule/Judges buttons leave NO empty flex items. */}
-          <nav className="hidden md:flex items-center justify-end pt-6"
+          <nav className="hidden md:flex items-center justify-end pt-6 mr-[142px]"
             style={{ gap: 'clamp(1rem, 1.5vw, 2rem)' }}>
             <button onClick={() => handleNavigation("about")}
               className="transition-all duration-300 whitespace-nowrap" style={desktopNavStyle}>About</button>
@@ -93,7 +107,7 @@ export default function Header({}: HeaderProps) {
 
           {/* Mobile menu toggle */}
           <button onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 absolute top-0 right-0 z-[60] flex-shrink-0"
+            className="md:hidden p-2 absolute top-0 right-32 z-[60] flex-shrink-0"
             aria-label="Toggle menu" aria-expanded={isMenuOpen}
             style={{ minWidth: '44px', minHeight: '44px', padding: '0.75rem 1rem' }}>
             <div className="w-6 h-5 flex flex-col justify-between">
@@ -132,5 +146,6 @@ export default function Header({}: HeaderProps) {
         </div>
       </div>
     </header>
+    </>
   );
 }
